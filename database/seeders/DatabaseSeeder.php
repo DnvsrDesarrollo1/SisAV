@@ -15,10 +15,20 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Administrador',
-            'email' => 'admin@example.com',
-            'password'=> bcrypt('admin12345'),
+        // Crear usuario administrador si no existe
+        User::firstOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name' => 'Administrador',
+                'password' => bcrypt('admin12345'),
+            ]
+        );
+
+        // Ejecutar seeders para Container, Document y File
+        $this->call([
+            ContainerSeeder::class,
+            DocumentSeeder::class,
+            FileSeeder::class,
         ]);
     }
 }

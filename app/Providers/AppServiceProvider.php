@@ -19,6 +19,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Registrar Gates para Spatie Permission
+        \Illuminate\Support\Facades\Gate::before(function ($user, $ability) {
+            return $user->hasPermissionTo($ability) ? true : null;
+        });
     }
 }

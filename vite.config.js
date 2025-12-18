@@ -8,4 +8,8 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    server: {
+        host: '20.20.1.55',
+        port: 2001,
+    }
 });
